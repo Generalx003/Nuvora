@@ -1,0 +1,39 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import InvestDashboard, { type CorbelPalette } from "@/components/ui/invest-dashboard";
+
+const settings = {
+  appName: "Nuvora",
+  ownerName: "Nusrat Jahan",
+  palette: "mono",
+};
+
+/** Opens light (Corbel's default look), then follows the page's `dark` class only when it changes. */
+function usePageDark() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    let last = html.classList.contains("dark");
+    const mo = new MutationObserver(() => {
+      const now = html.classList.contains("dark");
+      if (now !== last) { last = now; setDark(now); }
+    });
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
+  return dark;
+}
+
+const PALETTES: CorbelPalette[] = ["mono", "pastel", "ocean", "sage"];
+
+export default function Demo() {
+  const s = settings;
+  const dark = usePageDark();
+  const palette = PALETTES.find((p) => p === s.palette) ?? "mono";
+  return (
+    <div className="min-h-screen w-full">
+      <InvestDashboard appName={s.appName} ownerName={s.ownerName} palette={palette} theme={dark ? "dark" : "light"} />
+    </div>
+  );
+}

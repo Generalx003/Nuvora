@@ -20,8 +20,8 @@ export default function Home() {
         headlineLine1="Small savings,"
         headlineLine2="real ownership"
         subheadline="Invest from ৳100 in Dhaka-listed stocks, Sukuk and T-bills. Plan for Hajj and Qurbani, purify your dividends, and see every number worked out."
-        primaryCtaLabel="Try it with ৳100"
-        primaryCtaHref="#money"
+        primaryCtaLabel="Open the demo"
+        primaryCtaHref="/dashboard"
         secondaryCtaLabel="See it in action"
         navItems={[
           { label: "Market", href: "#market" },

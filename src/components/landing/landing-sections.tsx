@@ -341,6 +341,7 @@ const FOOTER_LINKS: { title: string; links: { label: string; href: string; exter
     { label: "Chittagong Stock Exchange", href: "https://www.cse.com.bd", external: true },
   ] },
   { title: "About", links: [
+    { label: "Open the demo dashboard", href: "/dashboard" },
     { label: "Before you trust a number", href: "#notes" },
   ] },
 ];
